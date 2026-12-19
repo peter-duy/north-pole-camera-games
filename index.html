@@ -549,7 +549,7 @@ const store = (() => {
 })();
 const Settings = Object.assign({ sound: false, camOff: false, flick: 3 }, store.get('npcg.settings.v1', {}));
 const saveSettings = () => store.set('npcg.settings.v1', Settings);
-if (/[?&]demo=1\b/.test(location.search)) Settings.camOff = true;
+if (/[?&](demo|embed)=1\b/.test(location.search)) Settings.camOff = true;
 
 // ---------- stage ----------
 const stage = $('#stage'), canvas = $('#game');
@@ -3246,6 +3246,35 @@ boot();
       clearInterval(iv);launch(mode);
     }
   },150);
+})();
+
+// Cozy-screen bridge: parent page preloads this frame hidden, then asks for a game.
+(function(){
+  function post(type,extra){try{parent.postMessage(Object.assign({source:'npcg',type:type},extra||{}),'*');}catch(e){}}
+  function waitReady(mode){
+    var n=0,iv=setInterval(function(){
+      n++;
+      if(App.screen==='game'&&App.ready){clearInterval(iv);post('ready',{mode:mode});}
+      else if(n>120){clearInterval(iv);post('ready',{mode:mode,timeout:true});}
+    },100);
+  }
+  window.addEventListener('message',function(e){
+    var d=e.data||{};if(d.source!=='cozy')return;
+    if(d.type==='launch'&&Games[d.mode]){
+      Settings.camOff=false;saveSettings();
+      if(Cam.state!=='live')Home.startCamera();
+      var n=0,iv=setInterval(function(){
+        n++;
+        if(App.screen==='home'&&(Cam.state==='live'||n>40)){clearInterval(iv);launch(d.mode);waitReady(d.mode);}
+      },150);
+    }
+    if(d.type==='exit'){
+      if(App.screen==='game')exitToHome();
+      setTimeout(function(){Cam.stop();Tracks.clear();post('home');},700);
+    }
+    if(d.type==='preload'){post('preloaded');}
+  });
+  post('loaded');
 })();
 </script>
 </body>
