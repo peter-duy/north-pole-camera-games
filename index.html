@@ -285,7 +285,7 @@ noscript{position:absolute;left:0;top:0;right:0;padding:40px;font:600 30px/1.3 v
   <!-- top bar: brand on the trivia screen, back button and status inside a game -->
   <div id="bar">
     <div class="brand only-home">North Pole Camera Games</div>
-    <button class="btn only-game" id="btnBack" type="button"><span class="sign sm" data-glove="Thumb_Down"></span><span>Trivia</span><kbd>Esc</kbd></button>
+    <button class="btn only-game" id="btnBack" type="button"><span class="sign sm" data-glove="Thumb_Down"></span><span>Cozy Night</span><kbd>Esc</kbd></button>
     <div class="only-game" id="barTitle"></div>
     <div class="spacer"></div>
     <div class="pill only-game" id="pill" data-kind="demo"><i class="dot"></i><span id="pillText"></span></div>
@@ -431,7 +431,7 @@ noscript{position:absolute;left:0;top:0;right:0;padding:40px;font:600 30px/1.3 v
     </div>
     <div class="r-actions">
       <button class="btn big primary" id="rAgain" type="button"><span class="sign" id="rAgainSign"></span><span>Play again</span></button>
-      <button class="btn big" id="rBack" type="button"><span class="sign" data-glove="Thumb_Down"></span><span id="rBackText">Back to trivia</span></button>
+      <button class="btn big" id="rBack" type="button"><span class="sign" data-glove="Thumb_Down"></span><span id="rBackText">Back to Cozy Night</span></button>
     </div>
   </div>
 
@@ -453,7 +453,7 @@ noscript{position:absolute;left:0;top:0;right:0;padding:40px;font:600 30px/1.3 v
 
   <div id="toast" role="status" aria-live="polite"></div>
   <div id="big" aria-hidden="true"></div>
-  <div id="exitHint" hidden><span class="sign lg is-holding" data-glove="Thumb_Down"></span><span>Keep holding to go back to trivia</span></div>
+  <div id="exitHint" hidden><span class="sign lg is-holding" data-glove="Thumb_Down"></span><span>Keep holding to go back to Cozy Night</span></div>
   <div class="hc" id="hc0"><i></i></div>
   <div class="hc" id="hc1"><i></i></div>
   <div id="flash" aria-hidden="true"></div>
@@ -468,7 +468,7 @@ noscript{position:absolute;left:0;top:0;right:0;padding:40px;font:600 30px/1.3 v
    Host notes
    - Serve it from https:// or http://localhost so the browser allows the camera.
    - Needs internet on first load for the MediaPipe library and models (URLs below).
-   - Keys: 1-5 start a game, Esc or Backspace back to trivia, F full screen,
+   - Keys: 1-5 start a game, Esc or Backspace back to Cozy Night, F full screen,
      M sound, L scoreboard, C camera on/off, right arrow next trivia step.
    - Add ?demo=1 to the address to start with the camera off (mouse and touch only).
    ===================================================================== */
@@ -1702,7 +1702,7 @@ async function toggleFullscreen() {
     if (isFullscreen()) { if (document.exitFullscreen) await document.exitFullscreen(); else if (document.webkitExitFullscreen) document.webkitExitFullscreen(); return; }
     if (el.requestFullscreen) await el.requestFullscreen({ navigationUI: 'hide' }); else if (el.webkitRequestFullscreen) el.webkitRequestFullscreen();
     else { toast('This browser has no full-screen mode. Try pressing F11.'); return; }
-    // Keep Esc for "back to trivia" while full screen (Chrome and Edge). Hold Esc to leave full screen.
+    // Keep Esc for "back to Cozy Night" while full screen (Chrome and Edge). Hold Esc to leave full screen.
     if (navigator.keyboard && navigator.keyboard.lock) navigator.keyboard.lock(['Escape']).catch(() => {});
   } catch (e) { toast('Full screen was blocked. Try pressing F11.'); }
 }
@@ -1897,7 +1897,7 @@ const Results = {
       this.typing -= dt; this.auto = Math.max(this.auto, 8);
       if (this.typing <= 0) this.input.blur();
     } else this.auto -= dt;
-    setText($('#rBackText'), `Back to trivia (${Math.max(0, Math.ceil(this.auto))})`);
+    setText($('#rBackText'), `Back to Cozy Night (${Math.max(0, Math.ceil(this.auto))})`);
     if (this.auto <= 0) exitToHome();
   }
 };
@@ -2153,7 +2153,7 @@ const Snowball = {
     Card.show({
       title: 'Snowball Fight',
       rows: cam
-        ? [{ text: 'Flick your hand toward a Grumplum to throw a snowball.' }, { text: 'Or pinch thumb and finger to lob one right where your hand is.' }, { text: 'Quick hits in a row build a combo, up to x5.' }, { glove: 'Thumb_Down', text: 'Hold a thumbs-down any time to go back to trivia.' }]
+        ? [{ text: 'Flick your hand toward a Grumplum to throw a snowball.' }, { text: 'Or pinch thumb and finger to lob one right where your hand is.' }, { text: 'Quick hits in a row build a combo, up to x5.' }, { glove: 'Thumb_Down', text: 'Hold a thumbs-down any time to go back to Cozy Night.' }]
         : [{ text: 'Click to lob a snowball at that spot.' }, { text: 'Or drag and let go to fling one in that direction.' }, { text: 'Quick hits in a row build a combo, up to x5.' }],
       foot: 'Starting in ' + secs,
       actions: [{ label: 'Start now', primary: true, run: () => this.start() }]
@@ -2372,7 +2372,7 @@ const Ornament = {
         { text: cam ? 'Move your hand left and right. The basket follows it.' : 'Move the mouse or your finger. The basket follows it.' },
         { text: 'Catch ornaments for points. A gold star is worth five.' },
         { text: 'Three smashed ornaments end the round. A candy cane gives one back.' }
-      ].concat(cam ? [{ glove: 'Thumb_Down', text: 'Hold a thumbs-down any time to go back to trivia.' }] : []),
+      ].concat(cam ? [{ glove: 'Thumb_Down', text: 'Hold a thumbs-down any time to go back to Cozy Night.' }] : []),
       foot: 'Starting in ' + secs,
       actions: [{ label: 'Start now', primary: true, run: () => this.start() }]
     });
@@ -2516,7 +2516,7 @@ const Tree = {
   },
   begin() {
     this.round(); this.state = 'seek';
-    setFoot(App.inputMode === 'demo' ? 'Demo: hold the mouse button or Space to raise the arms, and keep holding.' : 'Arms straight, out and down like branches. Hold for 2 seconds. A thumbs-down goes back to trivia.');
+    setFoot(App.inputMode === 'demo' ? 'Demo: hold the mouse button or Space to raise the arms, and keep holding.' : 'Arms straight, out and down like branches. Hold for 2 seconds. A thumbs-down goes back to Cozy Night.');
   },
   again() { this.begin(); App.armExit(); },
   exit() { setFoot(''); this.state = 'idle'; this.charging = false; },
@@ -2710,7 +2710,7 @@ const Santa = {
   enter() { this.faces = []; this.timer = 0; this.state = 'idle'; },
   begin() {
     this.state = 'on'; this.faces = []; this.timer = 0; setFoot('');
-    toast(App.inputMode === 'demo' ? 'Demo: move the mouse to move the cookie face. The filter follows it.' : 'Look at the camera. Everyone in view gets a hat and a beard. A thumbs-down goes back to trivia.', 6);
+    toast(App.inputMode === 'demo' ? 'Demo: move the mouse to move the cookie face. The filter follows it.' : 'Look at the camera. Everyone in view gets a hat and a beard. A thumbs-down goes back to Cozy Night.', 6);
   },
   again() {},
   exit() { this.state = 'idle'; this.timer = 0; },
@@ -3015,7 +3015,7 @@ const Games = { snowball: Snowball, ornament: Ornament, tree: Tree, santa: Santa
 const GAME_ORDER = ['snowball', 'ornament', 'tree', 'santa', 'paint'];
 const kindOf = game => (game.needs === 'hand' ? 'gesture' : game.needs);
 
-// Inside a game the only live hand sign is thumbs-down, which goes back to trivia.
+// Inside a game the only live hand sign is thumbs-down, which goes back to Cozy Night.
 App.armExit = () => Gest.setActive({ Thumb_Down: { el: $('#btnBack'), big: true, fire: () => exitToHome() } });
 
 function statusPill() {
@@ -3080,6 +3080,11 @@ async function launch(id, ticket) {
 }
 
 function exitToHome() {
+  var embedded=/[?&]embed=1\b/.test(location.search)||window.parent!==window;
+  if (embedded && !window.__npcgForceExit) {
+    try{parent.postMessage({source:'npcg',type:'exit-request'},'*');}catch(e){}
+    return;
+  }
   if (App.screen !== 'game' || (App.trans && App.trans.dir === 'out')) return;
   const game = App.game, old = App.trans;
   App.token++;
@@ -3106,12 +3111,12 @@ function tickTransition(dt) {
   else finishExit();
 }
 
-// A game nobody is playing drifts back to trivia.
+// A game nobody is playing drifts back to Cozy Night.
 function idleCheck(dt) {
   const g = App.game;
   if (!g || Results.open || g.present()) { App.idle = 0; App.idleWarned = false; return; }
   App.idle += dt;
-  if (App.idle > 35 && !App.idleWarned) { App.idleWarned = true; toast('Nobody playing? Back to trivia in 10 seconds.', 6); }
+  if (App.idle > 35 && !App.idleWarned) { App.idleWarned = true; toast('Nobody playing? Back to Cozy Night in 10 seconds.', 6); }
   if (App.idle > 45) exitToHome();
 }
 
@@ -3269,8 +3274,9 @@ boot();
       },150);
     }
     if(d.type==='exit'){
+      window.__npcgForceExit=true;
       if(App.screen==='game')exitToHome();
-      setTimeout(function(){Cam.stop();Tracks.clear();post('home');},700);
+      setTimeout(function(){Cam.stop();Tracks.clear();window.__npcgForceExit=false;post('home');},700);
     }
     if(d.type==='preload'){post('preloaded');}
   });
