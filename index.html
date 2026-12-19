@@ -3234,6 +3234,19 @@ function boot() {
 // Handy for poking at things from the console.
 window.NPCG = { App, Cam, Vision, Tracks, Gest, Scores, ScoresUI, Results, Trivia, Home, Games, Settings, launch, exitToHome };
 boot();
+
+// Deep link from the cozy TV screen: ?mode=snowball|ornament|tree|santa|paint
+(function(){
+  var mode=new URLSearchParams(location.search).get('mode');
+  if(!mode||!Games[mode])return;
+  var tries=0;
+  var iv=setInterval(function(){
+    tries++;
+    if(App.screen==='home'&&(Cam.state==='live'||tries>40)){
+      clearInterval(iv);launch(mode);
+    }
+  },150);
+})();
 </script>
 </body>
 </html>
